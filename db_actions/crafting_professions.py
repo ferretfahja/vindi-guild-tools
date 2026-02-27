@@ -1,4 +1,5 @@
 from db_actions.user_utils import check_user
+from db_actions.guild_utils import check_guild
 
 in_game_crafting_professions = ['blacksmithing', 'cooking', 'enchanting', 
                                'engineering', 'inscription', 'jewelcrafting', 
@@ -6,8 +7,9 @@ in_game_crafting_professions = ['blacksmithing', 'cooking', 'enchanting',
 
 def add_craft_prof(crafter_name, crafting_professions, db, guild_name):
     crafters_collection = db['users']
-    user = check_user(crafter_name, db, guild_name)
+    user, guilds = check_user(crafter_name, db, guild_name)
     print(user)
+    print(guilds)
     print(crafting_professions)
     
     for profession in crafting_professions:

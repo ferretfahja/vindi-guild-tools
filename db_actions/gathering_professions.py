@@ -4,7 +4,7 @@ in_game_gathering_professions = ['herbalism', 'mining', 'skinning', 'fishing']
 
 def add_gather_prof(gatherer_name, gathering_professions, db, guild_name):
     gatherers_collection = db['users']
-    user = check_user(gatherer_name, db, guild_name)
+    user, guilds = check_user(gatherer_name, db, guild_name)
     print(user)
     print(gathering_professions)
     
