@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  discord-bot:
+    build: .
+    container_name: discord-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      - mongodb
+    volumes:
+      # If you have any local data files to persist
+      - ./data:/app/data
+
+  mongodb:
+    image: mongo:7
+    container_name: discord-bot-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+    volumes:
+      # Persist MongoDB data
+      - mongodb_data:/data/db
+    ports:
+      # Only expose locally (not to internet)
+      - "127.0.0.1:27017:27017"
+
+volumes:
+  mongodb_data:
+    driver: local
